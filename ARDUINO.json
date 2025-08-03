@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 39, "left": 9, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602-i2c",
+      "id": "lcd",
+      "top": -130,
+      "left": 10,
+      "attrs": { "i2c.address": "0x27" }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp",
+      "top": 150,
+      "left": 160,
+      "attrs": { "temperature": "20" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res",
+      "top": 180,
+      "left": 200,
+      "attrs": { "value": "4.7k" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzz", "top": 200, "left": -90, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": 200, "left": 30, "attrs": { "color": "red" } },
+    { "type": "board-ds18b20", "id": "temp1", "top": 27.67, "left": -111.12, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -41.6,
+      "left": 332,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "lcd:VCC", "red", [ "v-20", "h40" ] ],
+    [ "uno:GND", "lcd:GND", "black", [ "v-10", "h30" ] ],
+    [ "uno:A4", "lcd:SDA", "blue", [ "v0" ] ],
+    [ "uno:A5", "lcd:SCL", "blue", [ "v0" ] ],
+    [ "uno:5V", "temp:VCC", "red", [ "v30", "h110" ] ],
+    [ "uno:GND", "temp:GND", "black", [ "v30", "h90" ] ],
+    [ "uno:4", "temp:DQ", "green", [ "v30", "h70" ] ],
+    [ "res:1", "temp:DQ", "green", [ "h0" ] ],
+    [ "res:2", "uno:5V", "red", [ "v-10", "h-40" ] ],
+    [ "uno:2", "led:A", "orange", [ "v0" ] ],
+    [ "led:C", "uno:GND", "black", [ "v20", "h-10" ] ],
+    [ "uno:3", "buzz:1", "purple", [ "v0" ] ],
+    [ "buzz:2", "uno:GND", "black", [ "v10", "h-20" ] ],
+    [ "uno:5V", "temp1:VCC", "red", [ "v0" ] ],
+    [ "uno:GND.2", "temp1:GND", "black", [ "v-67.3", "h-284.1" ] ],
+    [ "temp1:DQ", "uno:4", "green", [ "v0" ] ],
+    [ "uno:5V", "lcd1:VCC", "red", [ "v0" ] ],
+    [ "uno:A4", "lcd1:SDA", "green", [ "v0" ] ],
+    [ "lcd1:GND", "uno:GND.3", "black", [ "h-153.6", "v230.4" ] ],
+    [ "uno:A5", "lcd1:SCL", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
